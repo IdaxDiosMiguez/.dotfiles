@@ -13,25 +13,30 @@
 : ${IDAX_GIT_FG:=yellow}
 : ${IDAX_VENV_FG:='#6ea8c4'}
 : ${IDAX_SEP:=$''}
+: ${IDAX_STAGED:='+'}
+: ${IDAX_UNSTAGED:='*'}
 
 
 _idax_esc() { REPLY=${1//\%/%%} }
 
 
 _idax_git() {
-    local info gitdir line head oid ab mode dirty char=$''
+    local info gitdir line head oid ab mode unstaged staged char=$''
 
     info=$(command git rev-parse --show-toplevel --absolute-git-dir 2>/dev/null) || return 1
     git_root=${info%%$'\n'*}
     gitdir=${info##*$'\n'}
 
-    for line in "${(@f)$(command git status --porcelain=v2 --branch 2>/dev/null)}"; do
+    for line in "${(@f)$(command git status --porcelain=v2 --branch --untracked-files=no 2>/dev/null)}"; do
         case $line in
         '# branch.oid '*)  oid=${line##* } ;;
         '# branch.head '*) head=${line##* } ;;
         '# branch.ab '*)   ab=${line#\# branch.ab } ;;
-        '#'*|'') ;;
-        *) dirty='*' ;;
+        '1 '*|'2 '*)
+            [[ ${line[3]} != . ]] && staged=$IDAX_STAGED
+            [[ ${line[4]} != . ]] && unstaged=$IDAX_UNSTAGED
+            ;;
+        'u '*) unstaged=$IDAX_UNSTAGED ;;
         esac
     done
 
@@ -56,7 +61,8 @@ _idax_git() {
     elif [[ -d $gitdir/rebase-merge || -d $gitdir/rebase-apply ]]; then mode=' >R>'
     fi
 
-    git_ref="$head$mode"
+    local changes=$unstaged$staged
+    git_ref="$head${changes:+ $changes}$mode"
 }
 
 _idax_precmd() {
