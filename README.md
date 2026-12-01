@@ -19,6 +19,7 @@ The following dependencies are needed and will be installed once the install scr
 - git
 - zsh
 - oh-my-zsh
+- kitty
 
 ## Extras
 A [Nerd Font](https://www.nerdfonts.com/) is needed and will <b>NOT</b> be installed.

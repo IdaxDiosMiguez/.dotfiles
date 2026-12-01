@@ -12,6 +12,7 @@ PKG_DEPENDENCIES=(
     git
     zsh
     fastfetch
+    kitty
 )
 
 GIT_DEPENDENCIES=(
@@ -23,6 +24,7 @@ GIT_DEPENDENCIES=(
 
 LINKS=(
     "zsh/.zshrc|$HOME/.zshrc"
+    "kitty/kitty.conf|$HOME/.config/kitty/kitty.conf"
 )
 
 
