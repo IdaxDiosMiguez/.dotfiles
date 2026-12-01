@@ -5,7 +5,7 @@
 #
 
 : ${IDAX_FG:='#7d956d'}
-: ${IDAX_GIT_FG:=yellow}
+: ${IDAX_GIT_FG:='#e5c07b'}
 : ${IDAX_VENV_FG:='#6ea8c4'}
 : ${IDAX_SEP:=$''}
 
