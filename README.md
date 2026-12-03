@@ -20,6 +20,7 @@ The following dependencies are needed and will be installed once the install scr
 - zsh
 - oh-my-zsh
 - kitty
+- fastfetch
 
 ## Extras
 A [Nerd Font](https://www.nerdfonts.com/) is needed and will <b>NOT</b> be installed.

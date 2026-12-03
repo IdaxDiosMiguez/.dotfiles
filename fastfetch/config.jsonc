@@ -1,0 +1,114 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "source": "~/.dotfiles/fastfetch/images/fastfetch.jpg",
+    "type": "kitty",
+    "width": 36,
+    "height": 17,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+  "display": {
+    "color": "38;5;132",
+    "separator": "",
+    "constants": [
+      "\u001b[27C\u001b[38;2;125;149;109m│\u001b[28D",
+      "\u001b[38;2;125;149;109m╰───┴────────────────────────────╯"
+    ]
+  },
+  "modules": [
+    //"title",
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;125;149;109m╭───┬──────  Hardware  ──────────╮"
+    },
+    {
+      "type": "host",
+      "key": "│ 󰌢 │ {$1}",
+      "keyColor": "#7d956d",
+      "format": "{name}"
+    },
+    {
+      "type": "command",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d",
+      "shell": "bash",
+      "text": "awk -F': ' '/^model name/ { raw = $2; if (raw ~ /Intel/) vendor = \"Intel\"; else if (raw ~ /AMD/) vendor = \"Amd\"; else vendor = \"\"; gsub(/^(Intel\\(R\\) Core\\(TM\\)|Intel\\(R\\) Xeon\\(R\\)|Intel\\(R\\) Celeron\\(R\\)|Intel\\(R\\) Pentium\\(R\\)|AMD Ryzen(\\(TM\\))?( Threadripper(\\(TM\\))?)?|AMD EPYC(\\(TM\\))?|AMD)[[:space:]]+/, \"\", raw); sub(/[[:space:]]+CPU.*$/, \"\", raw); gsub(/[[:space:]]+$/, \"\", raw); print (vendor != \"\" ? vendor \" \" raw : raw); exit }' /proc/cpuinfo",
+      "format": "{result}"
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰾲 │ {$1}",
+      "keyColor": "#7d956d",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d",
+      "format": "{used} / {total}"
+    },
+    {
+      "type": "swap",
+      "key": "│ 󰯍 │ {$1}",
+      "keyColor": "#7d956d",
+      "format": "{used} / {total}"
+    },
+    {
+      "type": "custom",
+      "format": "{$2}"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;125;149;109m╭───┬──────  Software  ──────────╮"
+    },
+    {
+      "type": "os",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d"
+    },
+    {
+      "type": "kernel",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d"
+    },
+    {
+      "type": "packages",
+      "key": "│ 󰏖 │ {$1}",
+      "keyColor": "#7d956d"
+    },
+    {
+      "type": "wm",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d",
+      "format": "{process-name} ({protocol-name})"
+    },
+    {
+      "type": "custom",
+      "format": "{$2}"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;125;149;109m╭───┬───  Network/Uptime  ───────╮"
+    },
+    {
+      "type": "localip",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d"
+    },
+    {
+      "type": "uptime",
+      "key": "│  │ {$1}",
+      "keyColor": "#7d956d"
+    },
+    {
+      "type": "custom",
+      "format": "{$2}"
+    },
+    "break"
+  ]
+}

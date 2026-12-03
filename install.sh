@@ -25,6 +25,7 @@ GIT_DEPENDENCIES=(
 LINKS=(
     "zsh/.zshrc|$HOME/.zshrc"
     "kitty/kitty.conf|$HOME/.config/kitty/kitty.conf"
+    "fastfetch/config.jsonc|$HOME/.config/fastfetch/config.jsonc"
 )
 
 
