@@ -3,12 +3,11 @@
   "logo": {
     "source": "~/.dotfiles/fastfetch/images/fastfetch.jpg",
     "type": "kitty",
-    "width": 36,
-    "height": 17,
+    "height": 15,
     "padding": {
-      "top": 1,
+      "top": 2,
       "left": 2,
-      "right": 4
+      "right": 2
     }
   },
   "display": {
