@@ -9,7 +9,7 @@ SUDO=""
 
 UPDATED=0
 PM=""
-MODE=""          # minimal or full, picked in the menu
+MODE=""
 SAVED_TTY=""
 
 PKG_DEPENDENCIES="
@@ -18,6 +18,9 @@ PKG_DEPENDENCIES="
     fastfetch
     kitty|full
     hyprland|full
+    hyprpaper|full
+    hypridle|full
+    hyprlock|full
 "
 
 GIT_DEPENDENCIES="
@@ -29,8 +32,8 @@ GIT_DEPENDENCIES="
 
 LINKS="
     zsh/.zshrc|$HOME/.zshrc
-    fastfetch/config.jsonc|$HOME/.config/fastfetch/config.jsonc
-    kitty/kitty.conf|$HOME/.config/kitty/kitty.conf|full
+    fastfetch|$HOME/.config/fastfetch
+    kitty|$HOME/.config/kitty|full
     hypr|$HOME/.config/hypr|full
 "
 
@@ -119,14 +122,14 @@ menu() {
             quit)  restore_tty; printf '\n\nCancelled.\n'; exit 0 ;;
             *)     continue ;;
         esac
-        printf '\r\033[3A' >/dev/tty    # back to the first option
+        printf '\r\033[3A' >/dev/tty
         draw_menu
         printf '\n' >/dev/tty
     done
 
     restore_tty
     trap - INT TERM
-    printf '\n\n📦 %s install\n' "$MODE" >/dev/tty
+    printf '\n\n📦 %s install\n\n' "$MODE" >/dev/tty
 }
 
 detect_pkg_manager() {
@@ -198,7 +201,6 @@ EOF
     pkg_refresh
     echo "📦 Installing:$missing"
 
-    # shellcheck disable=SC2086
     if ! pkg_install $missing; then
         warn "⚠️  Bulk install failed, retrying packages one by one..."
         for pkg in $missing; do
@@ -241,8 +243,21 @@ link_files() {
             continue
         fi
 
-        mkdir -p "$(dirname "$dest")"
+        if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+            echo "✅ $dest already linked"
+            continue
+        fi
 
+        if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+            case "$dest" in
+                ""|/|"$HOME"|"$HOME/"|"$HOME/.config"|"$HOME/.config/")
+                    die "Refusing to delete $dest" ;;
+            esac
+            rm -rf "$dest"
+            echo "🗑️  Removed $dest"
+        fi
+
+        mkdir -p "$(dirname "$dest")"
         ln -sfn "$src" "$dest"
         echo "🔗 $dest → $src"
     done <<EOF
@@ -276,7 +291,7 @@ main() {
     install_git_dependencies
     link_files
     set_default_shell
-    echo "✅ Done! Restart your shell to see changes!"
+    echo "✅ Done! Restart your shell to see changes!\n"
 }
 
 main
