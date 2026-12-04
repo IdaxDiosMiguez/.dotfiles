@@ -17,6 +17,9 @@
 : ${IDAX_UNSTAGED:='*'}
 
 _idax_distro=$(. /etc/os-release 2>/dev/null && printf '%s' "${ID:-}")
+if [[ $_idax_distro == debian && -r /proc/device-tree/model && $(</proc/device-tree/model) == *'Raspberry Pi'* ]]; then
+    _idax_distro=raspbian
+fi
 : ${_idax_distro:=%m}
 
 _idax_esc() { REPLY=${1//\%/%%} }
