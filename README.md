@@ -9,7 +9,7 @@ These are my personal dotfiles. It contains things like omz themes, a custom qui
 ## Installation
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/IdaxDiosMiguez/.dotfiles/main/install.sh)"
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/IdaxDiosMiguez/.dotfiles/main/install.sh)"
 ```
 > [!IMPORTANT]
 > In case you would want to override the settings use `sudo` to force a re-installation
