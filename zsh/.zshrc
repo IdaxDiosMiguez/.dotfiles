@@ -22,6 +22,7 @@ alias ls='LC_ALL=C command ls -l --color=tty --group-directories-first --ignore=
 alias lsa='LC_ALL=C command ls -la --color=tty --group-directories-first'
 
 # Custom commands
+alias ff="fastfetch"
 alias icat="kitten icat"
 alias plex="QT_QPA_PLATFORM=xcb Plex & disown"
 
