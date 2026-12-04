@@ -9,6 +9,8 @@
 : ${IDAX_VENV_FG:='#6ea8c4'}
 : ${IDAX_SEP:=$''}
 
+_idax_distro=$(. /etc/os-release 2>/dev/null && printf '%s' "${ID:-}")
+: ${_idax_distro:=%m}
 
 _idax_esc() { REPLY=${1//\%/%%} }
 
@@ -56,7 +58,7 @@ _idax_precmd() {
     local line="" git_root git_ref
 
     if [[ $USERNAME != "$DEFAULT_USER" || -n $SSH_CLIENT ]]; then
-        line+="%(!.%F{yellow}.%F{$IDAX_FG})%n%F{white}@%F{$IDAX_FG}%m%F{white} in%f "
+        line+="%(!.%F{yellow}.%F{$IDAX_FG})%n%F{white}@%F{$IDAX_FG}${_idax_distro}%F{white} in%f "
     fi
 
     if [[ -n $VIRTUAL_ENV ]]; then
