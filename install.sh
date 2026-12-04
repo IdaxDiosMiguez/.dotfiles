@@ -291,7 +291,7 @@ main() {
     install_git_dependencies
     link_files
     set_default_shell
-    echo "✅ Done! Restart your shell to see changes!\n"
+    printf '\n✅ Done! Restart your shell to see changes!\n\n'
 }
 
 main
