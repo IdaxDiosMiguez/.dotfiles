@@ -2,7 +2,7 @@ export ZSH="$HOME/.oh-my-zsh"
 export DOTNET_CLI_HOME="$XDG_CACHE_HOME"
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 
-ZSH_CUSTOM="${XDG_CONFIG_HOME:-$HOME}/.dotfiles/zsh/omz"
+ZSH_CUSTOM="$HOME/.dotfiles/zsh/omz"
 ZSH_THEME="idaxdm"
 
 plugins=(
