@@ -26,10 +26,11 @@
       "format": "\u001b[38;2;125;149;109m╭───┬──────  Hardware  ──────────╮"
     },
     {
-      "type": "host",
+      "type": "command",
       "key": "│ 󰌢 │ {$1}",
       "keyColor": "#7d956d",
-      "format": "{name}"
+      "text": "m=/sys/firmware/devicetree/base/model; if [ -r \"$m\" ]; then tr -d '\\0' < \"$m\" | sed 's/ Model .*//; s/ Rev .*//'; else cat /sys/class/dmi/id/product_name 2>/dev/null; fi",
+      "format": "{result}"
     },
     {
       "type": "command",
@@ -68,7 +69,8 @@
     {
       "type": "os",
       "key": "│  │ {$1}",
-      "keyColor": "#7d956d"
+      "keyColor": "#7d956d",
+      "format": "{name} ({arch})"
     },
     {
       "type": "kernel",
