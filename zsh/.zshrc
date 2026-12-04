@@ -27,4 +27,3 @@ alias icat="kitten icat"
 alias plex="QT_QPA_PLATFORM=xcb Plex & disown"
 
 fastfetch
-echo ""
